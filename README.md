@@ -29,3 +29,13 @@ python3 .agents/skills/research-to-journal/scripts/check_counts.py examples/coun
 示例为虚构数据，故意设置两处矛盾。检查器输出疑点供回查，不推定哪个数字正确。运行验证只涉及本地示例。期刊信息、引用内容和实际分析需另行核实。
 
 个人版与仓库副本独立维护。修改 workflows.md 可供后续联网读取，修改代码不会自动安装或执行。外部项目按各自许可证和运行要求使用。
+
+## v1.1 专项复核
+
+直接提供题录、研究构想、结果表或期刊名称，按需调用 M13 文献去重、M14 选题可行性、M15 结果稳健性、M16 投稿合规。离线使用去重脚本时，准备 UTF-8 CSV，表头为 source,title,doi,pmid,year。运行以下命令，输出文件须为新文件。
+
+```sh
+python3 .agents/skills/research-to-journal/scripts/review_refs.py input.csv candidates.csv
+```
+
+输出的两个编号对应从 1 开始的原始数据记录，不含表头。按 DOI、PMID 或规范化标题完全匹配，标出其他字段的差异。无法发现所有拼写变体。高频同名题录可能产生大量组合。任何候选都需人工核实，不能直接按候选数删除。
