@@ -39,3 +39,7 @@ python3 .agents/skills/research-to-journal/scripts/review_refs.py input.csv cand
 ```
 
 输出的两个编号对应从 1 开始的原始数据记录，不含表头。按 DOI、PMID 或规范化标题完全匹配，标出其他字段的差异。无法发现所有拼写变体。高频同名题录可能产生大量组合。任何候选都需人工核实，不能直接按候选数删除。
+
+## 病例报道编辑
+
+[case-report-editor](.agents/skills/case-report-editor/SKILL.md) 适合已有原稿的作者。可选择只润色、补讨论、核对诊断时间线或按 [CARE 项目](.agents/skills/case-report-editor/references/care.md) 做投稿前检查。仅在获准处理临床资料的环境中使用脱敏材料，禁止将原稿、患者记录或图片提交到本公开仓库。
