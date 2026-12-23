@@ -1,0 +1,12 @@
+__pycache__/
+.env
+.env.*
+*.pem
+private/
+data/
+manuscripts/
+*.xlsx
+*.docx
+*.pdf
+*.csv
+!examples/counts.csv
