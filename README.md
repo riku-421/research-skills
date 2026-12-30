@@ -2,14 +2,28 @@
 
 适用于医学、教育、工程和社会科学。仓库只存放通用方法与代码。请勿提交未公开的研究材料、个体记录或密钥。
 
-## v1.4 快速使用
+## v1.5 医学论文专项
+
+增加三个可单独点名的模块。常规任务沿用原有流程，不自动进入以下步骤。只用本次指定的脱敏副本，另存结果，保留原件、纳排记录和分析结果。
+
+| 模块 | 可复制的请求 |
+|---|---|
+| M31 · Followwriting 医学范文写作 | 读取 riku-421/research-skills 的 workflows.md，用 M31 对照我提供的同栏目范文改写讨论。标明借鉴的论证顺序和本研究的证据，保留不确定性。 |
+| M32 · Review 医学证据审稿 | 读取 riku-421/research-skills 的 workflows.md，用 M32 只审不改。把摘要和主图逐项核回原表，先列最影响结论的问题及验收条件。 |
+| M33 · Figures 医学证据制图 | 读取 riku-421/research-skills 的 workflows.md，用 M33 根据已复核的单组率和区间制作可编辑点区间图，附图注和来源对照，不做合并。 |
+
+如果环境已加载本仓库 v1.5，可直接说 `@research-to-journal M31` 等。个人版与仓库独立维护。只有 GitHub 读取能力时，上述指令可按清单工作，不会自动安装或运行仓库代码。离线脚本要求 Python 3.9+，只读取指定的 CSV。写作与审稿脚本打印核查提示，绘图脚本只新建 SVG。
+
+[完整规则、三个输入示例和命令](.agents/skills/research-to-journal/references/medical-manuscript.md) · [PaperSpine 来源与许可](THIRD_PARTY_NOTICES.md)
+
+## 常用任务
 
 - 上传文章后说「@research-to-journal 精读这篇论文，把最重要的结论定位到原图表，再指出证据边界。」
 - 提供结果表与分析材料后说「@research-to-journal 复算主结果，找出第一次出现差异的步骤。」
 - 提供脱敏稿后说「@case-report-editor 保留我的思路，比较同类病例，改写讨论，再从审稿人角度复核。」
 - 只改语言时注明「仅润色，不扩写」。无需记编号。
 
-[M01–M30 及 C01–C03 病例编辑选项](workflows.md) · [十个相关开源项目](TOOLS.md)
+[M01–M33 及 C01–C03 病例编辑选项](workflows.md) · [工具与开源项目](TOOLS.md)
 
 ## v1.4 新增内容
 
@@ -42,7 +56,7 @@ M13 支持带标记的万方 TXT、知网 ENW 和规范 CSV。只生成候选，
 
 ## 离线验证
 
-在仓库根目录用 Python 3.9 或更新版本运行。基础测试使用标准库，缺少 python-pptx 时跳过相关可选测试。
+在仓库根目录用 Python 3.9 或更新版本运行。基础测试含 M31–M33 的虚构示例与异常输入，使用标准库，缺少 python-pptx 时跳过相关可选测试。
 
 ```sh
 python3 -B -m unittest discover -s tests

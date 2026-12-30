@@ -28,3 +28,13 @@
 | [Google DeepMind Science Skills](https://github.com/google-deepmind/science-skills) | M03 记录检索、M18 回查证据 |
 | [DeepPaperNote](https://github.com/917Dhj/DeepPaperNote) | M17 带页码及图表定位的精读笔记 |
 | [Academic Writing Skills](https://github.com/bahayonghang/academic-writing-skills) | M22 中英文及 LaTeX 精修、C02 临床事实复核 |
+
+## v1.5 医学论文专项
+
+[PaperSpine v6.0.0-beta.2](https://github.com/WUBING2023/PaperSpine/releases/tag/v6.0.0-beta.2) 的三个阶段已改编为按需使用的医学流程。详见[工作方法与虚构示例](.agents/skills/research-to-journal/references/medical-manuscript.md)和[第三方许可](THIRD_PARTY_NOTICES.md)。不依赖 PaperSpine 工作台、更新服务或本地安装器。
+
+| 模块 | 本仓库的离线辅助工具 | 工具不能确认的事项 |
+|---|---|---|
+| M31 范文写作 | [check_revision.py](.agents/skills/research-to-journal/scripts/check_revision.py) 核对对齐段落中的数字和指定短语 | 语义、临床判断、引文本身是否支持结论 |
+| M32 证据审稿 | [audit_effects.py](.agents/skills/research-to-journal/scripts/audit_effects.py) 对照分析源行和多处报告值 | 研究设计、原文真实性、模型选择与复算 |
+| M33 证据制图 | [proportion_figure.py](.agents/skills/research-to-journal/scripts/proportion_figure.py) 生成带分母和已给定区间的单组率 SVG | 研究独立性、置信区间计算、权重与合并 |
