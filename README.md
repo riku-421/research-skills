@@ -2,14 +2,28 @@
 
 适用于医学、教育、工程和社会科学。仓库只存放通用方法与代码。请勿提交未公开的研究材料、个体记录或密钥。
 
-## v1.2 快速使用
+## v1.4 快速使用
 
 - 上传文章后说「@research-to-journal 精读这篇论文，把最重要的结论定位到原图表，再指出证据边界。」
 - 提供结果表与分析材料后说「@research-to-journal 复算主结果，找出第一次出现差异的步骤。」
 - 提供脱敏稿后说「@case-report-editor 保留我的思路，比较同类病例，改写讨论，再从审稿人角度复核。」
 - 只改语言时注明「仅润色，不扩写」。无需记编号。
 
-[六项研究流程与三项病例编辑选项](workflows.md) · [十个相关开源项目](TOOLS.md)
+[M01–M30 及 C01–C03 病例编辑选项](workflows.md) · [十个相关开源项目](TOOLS.md)
+
+## v1.4 新增内容
+
+已启用个人技能时，可在 ChatGPT 网页端直接用自然语言或编号。无需从 GitHub 下载或在电脑上安装。技能只处理已授权内容，不把研究材料、稿件或运行结果写到本仓库。联网时只使用公开术语和标识符。可明确要求全程离线。
+
+| 模块 | 可直接复制的指令 |
+|---|---|
+| [M13 v1.3](.agents/skills/research-to-journal/references/m13.md) | @research-to-journal M13 仅用自带虚构样例演示去重，列出实收、待裁定和冲突，禁止删除。 |
+| [M23–M25](.agents/skills/research-to-journal/references/evidence.md) | @research-to-journal M24 M25 从获准全文提取各组分母和页表位置，检查多篇报告是否共享样本。 |
+| [M26](.agents/skills/research-to-journal/references/figures-talk.md) | @research-to-journal M26 核对阶段分母，绘制可编辑级联图并附图注和源表。 |
+| [M27–M29](.agents/skills/research-to-journal/references/writing-review.md) | @research-to-journal M27 M28 保留证据强度精修英文，给出模拟审稿的三项主要意见。收到真实意见后用 M29 逐条核对修订。 |
+| [M30](.agents/skills/research-to-journal/references/figures-talk.md) | @research-to-journal M30 把可用全文整理为 8 分钟中文汇报，附每页讲稿、证据页码和可编辑 PPTX。 |
+
+M13 支持带标记的万方 TXT、知网 ENW 和规范 CSV。只生成候选，不代替人工裁定。M25 另查同源样本。M23 依赖当前可用检索权限，不能保证覆盖订阅库。图表脚本不执行统计合并。PPTX 简洁版脚本可选用 python-pptx，缺少该库时按可用演示工具或分镜与讲稿交付。未打包第三方科研技能或下载器。
 
 ## 在 ChatGPT 中使用
 
@@ -28,10 +42,12 @@
 
 ## 离线验证
 
-在仓库根目录使用 Python 3.9 或更新版本，无需密钥或依赖包。
+在仓库根目录用 Python 3.9 或更新版本运行。基础测试使用标准库，缺少 python-pptx 时跳过相关可选测试。
 
 ```sh
-python3 -m unittest discover -s tests
+python3 -B -m unittest discover -s tests
+python3 -B .agents/skills/research-to-journal/scripts/tests/test_m13.py
+python3 -B .agents/skills/research-to-journal/scripts/tests/benchmark.py
 python3 .agents/skills/research-to-journal/scripts/check_counts.py examples/counts.csv
 ```
 
@@ -39,7 +55,7 @@ python3 .agents/skills/research-to-journal/scripts/check_counts.py examples/coun
 
 个人版与仓库副本独立维护。修改 workflows.md 可供后续联网读取，修改代码不会自动安装或执行。外部项目按各自许可证和运行要求使用。
 
-## v1.1 专项复核
+## 旧版五列精确匹配与 M14–M16
 
 直接提供题录、研究构想、结果表或期刊名称，按需调用 M13 文献去重、M14 选题可行性、M15 结果稳健性、M16 投稿合规。离线使用去重脚本时，准备 UTF-8 CSV，表头为 source,title,doi,pmid,year。运行以下命令，输出文件须为新文件。
 

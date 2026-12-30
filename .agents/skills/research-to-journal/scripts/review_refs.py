@@ -44,6 +44,9 @@ def review(src, dst):
     return {'records':len(entries),'pairs':pairs,'no_match_key':missing}
 
 if __name__ == '__main__':
+    if sys.argv[1:2] == ['--m13']:
+        from m13_candidates import main
+        sys.exit(main(sys.argv[2:]))
     src, dst = map(Path, sys.argv[1:])
     with src.open(encoding='utf-8-sig',newline='') as a, dst.open('x',encoding='utf-8-sig',newline='') as b:
         print(review(a,b))

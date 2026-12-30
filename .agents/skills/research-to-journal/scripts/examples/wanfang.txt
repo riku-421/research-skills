@@ -1,0 +1,52 @@
+%0 Journal Article
+%T 雾岭蓝苔标本的光谱记录
+%A 林甲
+%D 2021
+%J 虚构苔藓志
+%V 12
+%N 03
+%P 121-129
+%W 万方
+%U https://example.invalid/hidden
+%X fictional
+%0 Journal Article
+%T 幻礁浅滩光强的年度变化
+%A 乔乙
+%D 2017
+%V 13
+%N 2
+%P 231–240
+%0 Journal Article
+%T 雪港纸船漂移轨迹的观测
+%A 沈丙
+%D 2024
+%V 14
+%N 6
+%P 311-319
+%0 Journal Article
+%T 紫沙星环内壁结晶特征
+%A LAN Delta
+%D 2018
+%V 15
+%N 7
+%P 467
+%0 Journal Article
+%T 琥珀灯塔风速记录
+%A LU Echo
+%D 2019
+%V 16
+%N 8
+%P 585
+%0 Journal Article
+%T 七色山谷风筝的飞行实验
+%A 陈己
+%D 2012
+%N 12
+%P 2148-2152
+%0 Journal Article
+%T 镜湖星砂分布图
+%A 白庚
+%D 2015
+%V 18
+%N 10
+%P 91-98
